@@ -1,0 +1,21 @@
+# --- Archivos de asistentes de IA ---
+CLAUDE.md
+.claude/
+**/.claude/
+*.claude.md
+.cursorrules
+.aider*
+copilot-instructions.md
+
+# --- Artefactos de compilación Arduino ---
+build/
+*.bin
+*.elf
+*.map
+
+# --- Editor / SO ---
+.vscode/
+*.swp
+Thumbs.db
+Desktop.ini
+~$*

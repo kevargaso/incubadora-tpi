@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tabla Final Optimizada — Componentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f5f1;
+    --paper:#ffffff;
+    --ink:#0e0e10;
+    --rule:#1a1a1f;
+    --muted:#5a5a62;
+    --accent:#ffd400;
+    --accent-deep:#f1b500;
+    --row-alt:#fafaf6;
+    --tag-bg:#0e0e10;
+    --tag-fg:#ffd400;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:32px auto;padding:0 24px 48px}
+  .header{
+    border:1.5px solid var(--rule);
+    background:var(--paper);
+    padding:28px 32px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:24px;
+    align-items:end;
+    position:relative;
+  }
+  .header::before{
+    content:"";
+    position:absolute;
+    top:-1.5px;left:-1.5px;right:-1.5px;
+    height:6px;
+    background:var(--accent);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 8px;
+  }
+  h1{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    font-size:34px;
+    letter-spacing:-0.01em;
+    margin:0 0 6px;
+    line-height:1.1;
+  }
+  .sub{
+    font-size:14px;
+    color:var(--muted);
+    max-width:60ch;
+    margin:0;
+  }
+  .meta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    text-align:right;
+    color:var(--muted);
+    line-height:1.6;
+  }
+  .meta b{color:var(--ink);font-weight:600}
+
+  .table-wrap{
+    margin-top:18px;
+    border:1.5px solid var(--rule);
+    background:var(--paper);
+    overflow:hidden;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  thead th{
+    background:var(--tag-bg);
+    color:var(--tag-fg);
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    padding:14px 14px;
+    text-align:left;
+    border-right:1px solid #2a2a30;
+    vertical-align:middle;
+  }
+  thead th:last-child{border-right:none}
+  thead th.center{text-align:center}
+  tbody td{
+    padding:14px;
+    border-top:1px solid #e6e4dd;
+    vertical-align:middle;
+  }
+  tbody tr:nth-child(even) td{background:var(--row-alt)}
+  tbody tr:hover td{background:#fffbe0}
+
+  .idx{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    width:36px;
+    text-align:center;
+  }
+  .fn{
+    font-weight:600;
+    font-size:13.5px;
+    line-height:1.35;
+    width:200px;
+  }
+  .img-cell{
+    width:96px;
+    text-align:center;
+  }
+  .img-cell img{
+    width:80px;height:80px;
+    object-fit:contain;
+    background:#fff;
+    border:1px solid #e0ddd2;
+    border-radius:2px;
+    padding:4px;
+    display:block;
+    margin:0 auto;
+  }
+  .comp{
+    font-size:13.5px;
+    line-height:1.4;
+    min-width:230px;
+  }
+  .qty{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    text-align:center;
+    width:50px;
+  }
+  .price{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    font-size:14px;
+    text-align:right;
+    width:100px;
+    white-space:nowrap;
+  }
+  .store{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    width:120px;
+  }
+  .tag{
+    display:inline-block;
+    padding:3px 8px;
+    background:#f0eee5;
+    border:1px solid #d6d3c5;
+    border-radius:2px;
+    font-size:11px;
+    letter-spacing:0.04em;
+  }
+  .link{
+    width:90px;
+    text-align:center;
+  }
+  .btn{
+    display:inline-block;
+    padding:6px 12px;
+    background:var(--ink);
+    color:var(--accent);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    text-decoration:none;
+    border:none;
+    transition:background 0.15s;
+  }
+  .btn:hover{background:#2a2a30}
+
+  .summary{
+    margin-top:24px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  .card{
+    border:1.5px solid var(--rule);
+    background:var(--paper);
+    padding:22px 26px;
+    position:relative;
+  }
+  .card.featured{
+    background:var(--ink);
+    color:#fff;
+  }
+  .card.featured .label,
+  .card.featured .v-label{color:rgba(255,212,0,0.85)}
+  .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .v-label{
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .total{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:700;
+    font-size:34px;
+    letter-spacing:-0.02em;
+    line-height:1;
+  }
+  .card.featured .total{color:var(--accent)}
+  .delta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    margin-top:8px;
+  }
+
+  .footer{
+    margin-top:18px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--muted);
+    letter-spacing:0.06em;
+    text-align:right;
+  }
+
+  @media (max-width:920px){
+    .header{grid-template-columns:1fr;align-items:start}
+    .meta{text-align:left}
+    table{font-size:12px}
+    .img-cell img{width:64px;height:64px}
+    .summary{grid-template-columns:1fr}
+  }
+
+  @media print{
+    body{background:#fff}
+    .wrap{margin:0;padding:0}
+    .btn{background:#000;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    thead th{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card.featured{background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header">
+    <div>
+      <p class="eyebrow">— Bill of Materials · v1.0</p>
+      <h1>Tabla Final Optimizada</h1>
+      <p class="sub">Listado consolidado de componentes.</p>
+    </div>
+    <div class="meta">
+      <b>15</b> componentes · <b>4</b> proveedores<br>
+      Mactrónica · Electronilab · Zamux · TD Electrónica<br>
+      Última actualización: 2026
+    </div>
+  </header>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="center">#</th>
+          <th>Función</th>
+          <th class="center">Imagen</th>
+          <th>Componente</th>
+          <th class="center">Cant.</th>
+          <th style="text-align:right">Mejor precio</th>
+          <th>Tienda</th>
+          <th class="center">Link</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td class="idx">01</td>
+          <td class="fn">Temperatura + humedad ambiente</td>
+          <td class="img-cell"><img src="https://cdnx.jumpseller.com/mactornica/image/63954375/resize/570/765?1748614867" alt="SHT40"></td>
+          <td class="comp">Sensor SHT40</td>
+          <td class="qty">1</td>
+          <td class="price">$23.000</td>
+          <td class="store"><span class="tag">Mactrónica</span></td>
+          <td class="link"><a class="btn" href="https://www.mactronica.com.co/sensor-de-temparatura-y-humedad-sht40" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">02</td>
+          <td class="fn">Temperatura ambiente redundante</td>
+          <td class="img-cell"><img src="https://electronilab.co/wp-content/uploads/2015/04/DS18B20-WP-0.jpg" alt="DS18B20"></td>
+          <td class="comp">Sonda DS18B20</td>
+          <td class="qty">1</td>
+          <td class="price">$9.900</td>
+          <td class="store"><span class="tag">Electronilab</span></td>
+          <td class="link"><a class="btn" href="https://electronilab.co/tienda/sensor-de-temperatura-ds18b20-tipo-sonda/" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">03</td>
+          <td class="fn">Control de calefactor</td>
+          <td class="img-cell"><img src="https://electronilab.co/wp-content/uploads/2022/04/Modulo-Mosfet-LR7843-PWM-Potencia-1.jpeg" alt="LR7843"></td>
+          <td class="comp">Módulo MOSFET LR7843 PWM</td>
+          <td class="qty">1</td>
+          <td class="price">$11.300</td>
+          <td class="store"><span class="tag">Electronilab</span></td>
+          <td class="link"><a class="btn" href="https://electronilab.co/tienda/modulo-mosfet-lr7843-pwm-potencia/" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">04</td>
+          <td class="fn">Calefacción para prototipo</td>
+          <td class="img-cell"><img src="https://cdnx.jumpseller.com/mactornica/image/9487567/resize/570/765?1638900666" alt="Cartucho 40W"></td>
+          <td class="comp">Cartucho cerámico 40 W</td>
+          <td class="qty">1</td>
+          <td class="price">$8.500</td>
+          <td class="store"><span class="tag">Mactrónica</span></td>
+          <td class="link"><a class="btn" href="https://www.mactronica.com.co/calentador-de-cartucho-ceramico-40w-impresora-3d" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">05</td>
+          <td class="fn">Ventilación</td>
+          <td class="img-cell"><img src="https://cdnx.jumpseller.com/zamux-electronica/image/18427004/thumb/719/719?1651011416" alt="Ventilador"></td>
+          <td class="comp">Ventilador pequeño 5 V a 12 V</td>
+          <td class="qty">1</td>
+          <td class="price">$7.900</td>
+          <td class="store"><span class="tag">Zamux</span></td>
+          <td class="link"><a class="btn" href="https://www.zamux.co/ventilador-pequeno-5-a-12vdc" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">06</td>
+          <td class="fn">Regulación a 3.3 V / 5 V</td>
+          <td class="img-cell"><img src="https://cdnx.jumpseller.com/mactornica/image/16095402/resize/570/765?1655246760" alt="LM2596"></td>
+          <td class="comp">Convertidor buck LM2596</td>
+          <td class="qty">1</td>
+          <td class="price">$6.000</td>
+          <td class="store"><span class="tag">Mactrónica</span></td>
+          <td class="link"><a class="btn" href="https://www.mactronica.com.co/convertidor-dc-dc-lm2596-reductor" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">07</td>
+          <td class="fn">Medición de batería / consumo</td>
+          <td class="img-cell"><img src="https://electronilab.co/wp-content/uploads/2014/08/Sensor-de-Corriente-DC-INA219-High-Side-26V-%C2%B13.2A-Max-1.jpg" alt="INA219"></td>
+          <td class="comp">Sensor de corriente INA219</td>
+          <td class="qty">1</td>
+          <td class="price">$17.900</td>
+          <td class="store"><span class="tag">Electronilab</span></td>
+          <td class="link"><a class="btn" href="https://electronilab.co/tienda/sensor-de-corriente-dc-ina219-high-side-26v-%c2%b13-2a-max/" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">08</td>
+          <td class="fn">Alarma sonora</td>
+          <td class="img-cell"><img src="https://cdnx.jumpseller.com/zamux-electronica/image/18189822/thumb/719/719?1740264030" alt="Buzzer"></td>
+          <td class="comp">Buzzer activo 3 V a 12 V</td>
+          <td class="qty">1</td>
+          <td class="price">$1.900</td>
+          <td class="store"><span class="tag">Zamux</span></td>
+          <td class="link"><a class="btn" href="https://www.zamux.co/buzzer-activo-5v-zumbador" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">09</td>
+          <td class="fn">Pantalla</td>
+          <td class="img-cell"><img src="https://electronilab.co/wp-content/uploads/2016/02/Display-OLED-0.96%E2%80%9D-128%C3%9764-I2C-Bajo-Consumo-1.jpg" alt="OLED 0.96"></td>
+          <td class="comp">OLED 0.96" I2C 128×64</td>
+          <td class="qty">1</td>
+          <td class="price">$21.300</td>
+          <td class="store"><span class="tag">Electronilab</span></td>
+          <td class="link"><a class="btn" href="https://electronilab.co/tienda/display-oled-0-96-128x64-i2c-bajo-consumo/" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">10</td>
+          <td class="fn">Reloj para registro</td>
+          <td class="img-cell"><img src="https://tdelectronica.com/wp-content/uploads/2018/11/MODULO-RTC-DS3231.jpg" alt="DS3231"></td>
+          <td class="comp">RTC DS3231</td>
+          <td class="qty">1</td>
+          <td class="price">$19.000</td>
+          <td class="store"><span class="tag">TD Electrónica</span></td>
+          <td class="link"><a class="btn" href="https://tdelectronica.com/arduino-board-y-shield/shield-y-modulos/modulo-rtc-ds3231/" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">11</td>
+          <td class="fn">Registro de datos</td>
+          <td class="img-cell"><img src="https://tdelectronica.com/wp-content/uploads/2020/12/microSD1.jpeg" alt="MicroSD"></td>
+          <td class="comp">Módulo MicroSD</td>
+          <td class="qty">1</td>
+          <td class="price">$5.500</td>
+          <td class="store"><span class="tag">TD Electrónica</span></td>
+          <td class="link"><a class="btn" href="https://tdelectronica.com/arduino-board-y-shield/shield-y-modulos/modulo-expansion-microsd/" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">12</td>
+          <td class="fn">Protección de batería</td>
+          <td class="img-cell"><img src="https://cdnx.jumpseller.com/mactornica/image/9337681/resize/570/765?1679954137" alt="BMS 3S 25A"></td>
+          <td class="comp">BMS Li-ion 3S 25 A</td>
+          <td class="qty">1</td>
+          <td class="price">$12.000</td>
+          <td class="store"><span class="tag">Mactrónica</span></td>
+          <td class="link"><a class="btn" href="https://www.mactronica.com.co/cargador-de-baterias-de-litio-3-celdas-25a" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">13</td>
+          <td class="fn">Protección térmica física</td>
+          <td class="img-cell"><img src="https://cdnx.jumpseller.com/zamux-electronica/image/18126362/thumb/719/719?1649281487" alt="Fusible térmico"></td>
+          <td class="comp">Fusible térmico 150 °C 10 A</td>
+          <td class="qty">1</td>
+          <td class="price">$1.900</td>
+          <td class="store"><span class="tag">Zamux</span></td>
+          <td class="link"><a class="btn" href="https://www.zamux.co/fusible-termico-tf-150c-10a-250v" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">14</td>
+          <td class="fn">Corte térmico independiente</td>
+          <td class="img-cell"><img src="https://cdnx.jumpseller.com/mactornica/image/10140037/resize/570/765?1656520739" alt="W1209"></td>
+          <td class="comp">Termostato digital W1209</td>
+          <td class="qty">1</td>
+          <td class="price">$11.000</td>
+          <td class="store"><span class="tag">Mactrónica</span></td>
+          <td class="link"><a class="btn" href="https://www.mactronica.com.co/termostato-digital-w1209-control-temperatura" target="_blank">Comprar</a></td>
+        </tr>
+
+        <tr>
+          <td class="idx">15</td>
+          <td class="fn">Humidificación opcional</td>
+          <td class="img-cell"><img src="https://cdnx.jumpseller.com/zamux-electronica/image/73239354/thumb/719/719?1770927538" alt="Humidificador ultrasónico"></td>
+          <td class="comp">Módulo humidificador ultrasónico</td>
+          <td class="qty">1</td>
+          <td class="price">$16.800</td>
+          <td class="store"><span class="tag">Zamux</span></td>
+          <td class="link"><a class="btn" href="https://www.zamux.co/kit-modulo-humidificador-atomizador-ultrasonico" target="_blank">Comprar</a></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <section class="summary">
+    <div class="card">
+      <div class="label">— Subtotal · Configuración base</div>
+      <div class="v-label">Sin humidificador</div>
+      <div class="total">$156.200</div>
+      <div class="delta">14 componentes esenciales</div>
+    </div>
+    <div class="card featured">
+      <div class="label">— Subtotal · Configuración completa</div>
+      <div class="v-label">Con humidificador ultrasónico</div>
+      <div class="total">$173.000</div>
+      <div class="delta">15 componentes · +$16.800 humidificación</div>
+    </div>
+  </section>
+
+  <p class="footer">— Precios en COP. Verificar disponibilidad en cada tienda antes de comprar.</p>
+
+</div>
+</body>
+</html>
