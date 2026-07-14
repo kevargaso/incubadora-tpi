@@ -50,6 +50,10 @@ Transcrito de `PINOUT_esp32-wroom-32-type-c.jpg`. Fuente física: placa en COM3 
 4. **GPIO 1 y 3**: dejarlos para el USB-serial (logs y flasheo).
 5. Cualquier GPIO de salida puede hacer PWM (LEDC tiene 16 canales, se enrutan por matriz a casi cualquier pin).
 
+## ⚠️ Flasheo con periféricos conectados
+
+Visto el 2026-07-14: con todo el cableado puesto, esptool falla con `Wrong boot mode detected (0x13)` — el chip no entra en modo descarga (ni siquiera con el botón BOOT). **Si el upload falla así, desconectar los periféricos y flashear con la placa pelada**, luego reconectar por grupos para identificar el cable que interfiere. Principal sospechoso: módulos sobre pines de strapping (GPIO15 = WS del INMP441).
+
 ## Asignación propuesta — incubadora (borrador para discutir)
 
 | Señal | GPIO | Justificación |
